@@ -1,6 +1,6 @@
 # AI-Powered Event Planning Assistant
 
-Proiect de aplicație care va transforma o descriere liberă a unui eveniment într-un plan editabil cu sarcini, dependențe, termene, buget și resurse necesare. Un model AI existent va propune planul, iar codul aplicației va verifica datele calendaristice, totalurile și dependențele.
+Proiect de aplicație care va transforma o descriere liberă a unui eveniment într-un plan editabil cu sarcini, dependențe, termene, buget și resurse necesare. Aplicația folosește deja Gemini API pentru extragerea informațiilor din descriere și le salvează în PostgreSQL. Generarea planului și verificarea datelor calendaristice, totalurilor și dependențelor sunt etape planificate.
 
 
 ## Cuprins
@@ -60,9 +60,9 @@ Proiectul va combina planificarea asistată de AI cu verificări în cod. Planul
 
 ## 3. Proiectare
 
-### Funcționalități principale planificate (MVP)
+### Funcționalități principale urmărite pentru MVP
 
-- [ ] descriere liberă a unei nunți sau aniversări în aproximativ 3–4 propoziții;
+- [x] descriere liberă a unei nunți sau aniversări în aproximativ 3–4 propoziții;
 - [ ] rezumat al informațiilor înțelese, cu posibilitatea de corectare înainte de generare;
 - [ ] clarificări scurte doar pentru informațiile esențiale lipsă;
 - [ ] generare la apăsarea butonului „Generează planul”;
@@ -74,42 +74,57 @@ Proiectul va combina planificarea asistată de AI cu verificări în cod. Planul
 - [ ] replanificare la schimbarea datei, numărului de invitați, bugetului sau altor cerințe;
 - [ ] rezumat exportabil al planului.
 
-### Arhitectura propusă
+### Arhitectura actuală
+
+Interfața este alcătuită din fișiere HTML, CSS și JavaScript din folderul `src/main/resources/static`, servite de Spring Boot. JavaScript gestionează interacțiunile din browser și comunică cu backendul prin Fetch API.
 
 ```text
-[ Interfață: HTML, CSS, Thymeleaf, Bootstrap ]
-[ JavaScript introdus treptat pentru interacțiuni ]
+[ Browser — HTML, CSS și JavaScript ]
+                   |
+                   | HTTP POST /api/events
+                   v
+[ EventController → EventService ]
+                         |
+                         | extragerea informațiilor
+                         v
+[ GeminiService → Gemini API → EventDetailsDTO ]
+                         |
+                         | completarea entității Event
+                         v
+[ EventRepo → JPA / Hibernate → JDBC și driver PostgreSQL ]
                          |
                          v
-[ Backend Java + Spring Boot ]
-[ Controlere, servicii și obiecte de domeniu ]
-             |                          |
-             v                          v
-[ Spring Data JPA / Hibernate ]   [ Integrare model AI prin API ]
-             |                    [ Furnizor ales ulterior ]
-             v
-[ PostgreSQL ]
+[ PostgreSQL — events și event_preferences ]
 ```
 
-- **Interfața** va afișa descrierea, confirmarea, clarificările, planul și progresul, folosind pagini generate cu Thymeleaf.
-- **Backendul** va avea o organizare orientată pe obiecte, cu responsabilități separate pentru controlere, servicii, obiecte de domeniu și accesul la date.
-- **Accesul la date** se va realiza prin ORM, folosind Spring Data JPA / Hibernate și PostgreSQL pentru persistență.
-- **Integrarea AI** va apela din backend un model existent. Furnizorul va fi ales ulterior.
-- **Logica de verificare** din backend va controla datele calendaristice, totalurile și dependențele înainte de prezentarea planului și după modificările utilizatorului. Problemele identificate vor conduce la corectarea propunerii sau la o clarificare, după caz.
+- **Interfața** permite introducerea și revizuirea descrierii, trimiterea acesteia către backend și afișarea confirmării salvării.
+- **Backendul** este organizat în controlere, servicii, DTO-uri, entități și repository-uri.
+- **Integrarea AI** folosește Gemini API pentru extragerea informațiilor din descriere în format JSON. Jackson transformă răspunsul în `EventDetailsDTO`.
+- **Persistența** folosește Spring Data JPA și Hibernate pentru salvarea entității `Event` și a preferințelor în PostgreSQL.
+- **Validarea actuală** verifică prezența descrierii și limita de 3.000 de caractere. Validarea completă a datelor extrase și verificările planului sunt etape viitoare.
 
-### Tehnologii propuse
+### Tehnologii utilizate în implementarea actuală
 
 | Componentă | Tehnologie / abordare |
 |---|---|
-| Backend | Java + Spring Boot, organizare orientată pe obiecte |
+| Limbaj backend | Java 17 |
+| Aplicație web | Spring Boot și Spring Web MVC |
+| Construirea proiectului și dependențe | Gradle și Gradle Wrapper |
 | Bază de date | PostgreSQL |
-| Acces la date prin ORM | Spring Data JPA / Hibernate |
-| Interfață | HTML, CSS și Thymeleaf |
-| Stilizare | Bootstrap |
-| Interacțiuni în interfață | JavaScript introdus treptat |
-| AI | Model existent, accesat prin API din backend; furnizor ales ulterior |
-| Verificări ale planului | Logică Java pentru date calendaristice, totaluri și dependențe |
+| Administrarea bazei de date | pgAdmin |
+| Acces la date | Spring Data JPA |
+| ORM | Hibernate, implementare Jakarta Persistence |
+| Conectare la baza de date | JDBC și driverul PostgreSQL |
+| Structura interfeței | HTML |
+| Stilizare și adaptare la ecran | CSS propriu |
+| Interacțiuni și comunicare cu backendul | JavaScript, DOM API, Fetch API, async/await |
+| Preferința de temă vizuală | localStorage |
+| Interpretarea limbajului natural | Gemini API, apelat din backend prin RestClient |
+| Prelucrarea JSON | Jackson, JsonNode și ObjectMapper |
+| Teste unitare pentru serviciu | JUnit și Mockito |
+| Versionare | Git și GitHub |
 
+Thymeleaf este prezent ca dependență în proiect, însă paginile actuale sunt HTML static și nu utilizează șabloane Thymeleaf. Stilizarea este realizată prin CSS propriu. Bootstrap nu este utilizat în interfața actuală.
 
 ### Fluxul utilizatorului planificat
 
@@ -127,7 +142,8 @@ Exemplu de confirmare scurtă pe care aplicația o va afișa după descriere și
 >
 > **Ce flexibilitate accepți pentru buget?**
 
-Întrebarea despre flexibilitatea bugetului va apărea doar dacă această informație va fi necesară și nu va fi deja precizată. Dacă pentru calculul termenelor va fi necesară ziua exactă a evenimentului, aplicația va cere și această clarificare. Utilizatorul va putea corecta rezumatul înainte de a apăsa 
+Întrebarea despre flexibilitatea bugetului va apărea doar dacă această informație va fi necesară și nu va fi deja precizată. Dacă pentru calculul termenelor va fi necesară ziua exactă a evenimentului, aplicația va cere și această clarificare. Utilizatorul va putea corecta rezumatul înainte de a apăsa **„Generează planul”**.
+
 ### Principii de proiectare
 
 - **Intrare simplă:** descriere liberă, urmată de confirmare și clarificări doar când sunt necesare.
@@ -144,12 +160,32 @@ Exemplu de confirmare scurtă pe care aplicația o va afișa după descriere și
 
 ## 4. Implementare
 
-Implementarea este planificată în următoarele etape:
+### Funcționalități implementate
 
-1. Structurarea aplicației Java + Spring Boot și a obiectelor de domeniu; configurarea PostgreSQL și a accesului prin Spring Data JPA / Hibernate.
-2. Construirea interfeței HTML, CSS și Thymeleaf, cu Bootstrap și JavaScript introdus treptat; editarea evenimentelor, sarcinilor, bugetului și resurselor, plus urmărirea progresului.
-3. Implementarea verificărilor pentru date calendaristice, totaluri și dependențe.
-4. Alegerea furnizorului AI și integrarea API-ului din backend, cu descriere liberă, rezumat de confirmare și clarificări scurte înainte de generare.
-5. Generarea planului structurat, validarea propunerilor și afișarea estimărilor și ipotezelor.
-6. Replanificarea la schimbarea cerințelor și exportul rezumatului.
-7. După funcționarea fluxului principal, explorarea extensiei pentru texte și modele vizuale de invitații.
+- Introducerea descrierii în limbaj natural, exemple de mesaje și revizuirea textului înainte de trimitere.
+- Validarea descrierii în backend, inclusiv respingerea textului gol și a descrierilor peste 3.000 de caractere.
+- Extragerea prin Gemini a tipului evenimentului, numărului de invitați, datei sau perioadei, orașului, bugetului, monedei, flexibilității bugetare și preferințelor.
+- Transformarea răspunsului JSON în `EventDetailsDTO` și transferul informațiilor în entitatea `Event`.
+- Salvarea descrierii și a câmpurilor extrase în PostgreSQL, cu preferințele într-o tabelă separată.
+- Afișarea confirmării salvării și a identificatorului evenimentului în interfață.
+
+Fluxul descriere → extragere Gemini → DTO → entitate → PostgreSQL a fost verificat manual. Serviciul are și teste unitare cu Gemini și repository-ul simulate pentru transferul câmpurilor, păstrarea zilei necunoscute ca `null`, respingerea descrierilor invalide și oprirea salvării când extragerea returnează `null`.
+
+În implementarea actuală, informațiile extrase sunt salvate automat. Afișarea lor pentru confirmare și corectare înainte de salvare urmează să fie implementată.
+
+### Funcționalități demonstrative ale interfeței
+
+Pagina `plan.html` oferă un exemplu cu sarcini, bifare, filtrare, buget, introducerea totalurilor achitate și export TXT. Datele sunt fixe și modificările se resetează la reîncărcare.
+
+Pagina `texte.html` compune texte din șabloane locale, cu editare, copiere și descărcare. Integrarea generării acestor texte prin AI rămâne o extensie.
+
+### Etapele următoare
+
+1. Validarea datelor extrase și afișarea lor pentru confirmare și corectare.
+2. Clarificări conversaționale pentru informațiile esențiale lipsă.
+3. Modelarea și persistența planurilor, sarcinilor, dependențelor, resurselor și cheltuielilor.
+4. Generarea unui plan personalizat și verificarea în Java a termenelor, totalurilor și dependențelor.
+5. Conectarea dashboardului la datele reale și salvarea progresului și a plăților.
+6. Replanificare conversațională, activități apropiate și notificări, urmate de exportul rezumatului real.
+7. Testarea scenariilor complete și evaluarea calității planurilor, a timpului și a costului generării.
+8. Extinderea invitațiilor cu texte și modele vizuale generate prin AI, după stabilizarea fluxului principal.
