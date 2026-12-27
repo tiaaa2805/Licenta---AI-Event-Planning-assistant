@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Primul pas spre un eveniment bine organizat. Descrie nunta sau aniversarea ta in propriile cuvinte.">
+    <title>Asistent IA pentru organizarea evenimentelor</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <script src="app.js" defer></script>
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="finishing.css">
+    <script src="finishing.js" defer></script>
+    <link rel="stylesheet" href="dreamy.css">
+</head>
+<body>
+    <div class="dream-stars" aria-hidden="true">
+        <span class="dream-star" style="--x:4%;--y:18%;--size:26px;--delay:-2s;--duration:9s"></span>
+        <span class="dream-star" style="--x:96%;--y:12%;--size:22px;--delay:-7s;--duration:10s"></span>
+        <span class="dream-star" style="--x:7%;--y:62%;--size:20px;--delay:-4s;--duration:11s"></span>
+        <span class="dream-star" style="--x:93%;--y:71%;--size:28px;--delay:-1s;--duration:9s"></span>
+        <span class="dream-star" style="--x:12%;--y:88%;--size:17px;--delay:-6s;--duration:10s"></span>
+        <span class="dream-star" style="--x:88%;--y:40%;--size:20px;--delay:-3s;--duration:11s"></span>
+        <span class="dream-star" style="--x:22%;--y:4%;--size:15px;--delay:-8s;--duration:9s"></span>
+        <span class="dream-star" style="--x:76%;--y:93%;--size:16px;--delay:-5s;--duration:10s"></span>
+    </div>
+
+    <a class="skip-link" href="#event-description">Mergi la descriere</a>
+    <header class="site-header shell">
+        <a class="brand" href="./index.html" aria-label="Asistent pentru organizarea evenimentelor — pagina principala">
+            <span class="brand-icon" aria-hidden="true">✳</span>
+            <span>eventful<span class="brand-dot">.</span></span>
+        </a>
+        <nav class="page-nav" aria-label="Navigare principala">
+            <a href="index.html" aria-current="page">Eveniment nou</a>
+            <a href="plan.html">Plan de exemplu</a>
+            <a href="texte.html">Texte pentru eveniment</a>
+            <a href="ghid.html">Ghid</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Activeaza modul intunecat" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Mod intunecat</span></button>
+        </nav>
+    </header>
+
+    <main class="shell">
+        <section class="intro" aria-labelledby="page-title">
+            
+            <h1 id="page-title">Un eveniment frumos<br>incepe cu <em>o idee.</em></h1>
+            <p class="intro-copy">O nunta, o aniversare sau o zi de tinut minte.<br class="desktop-break"> Povesteste-ne ce iti doresti, de la atmosfera pana la detaliile practice.</p>
+        </section>
+
+        <div class="workspace">
+            <section class="composer" aria-labelledby="description-heading">
+                <div class="card-heading"><span class="step-number">01</span><div><h2 id="description-heading">Povesteste-ne despre eveniment</h2><p>Scrie liber. Nu ai nevoie de un plan gata facut.</p></div></div>
+                <form id="event-form" novalidate>
+                    <label class="field-label" for="event-description">Descrierea evenimentului</label>
+                    <div class="textarea-wrap">
+                        <textarea id="event-description" name="description" rows="7" maxlength="3000" aria-describedby="description-help character-count form-error" placeholder="Organizez o nunta in iunie anul viitor, in Brasov, pentru 120 de invitati. Ne dorim o gradina, muzica interpretata pe scena si un buget de aproximativ 20.000 EUR…" required></textarea>
+                        <div class="field-bottom"><span id="description-help">Nu trebuie sa ai deja toate raspunsurile.</span><span id="character-count">0 / 3.000</span></div>
+                    </div>
+                    <p class="form-error" id="form-error" aria-live="polite"></p>
+                    <div class="examples"><button type="button" class="example-button" data-example="wedding">Exemplu de nunta <span aria-hidden="true">↗</span></button><button type="button" class="example-button" data-example="birthday">Exemplu de aniversare <span aria-hidden="true">↗</span></button></div>
+                    <div class="form-actions"><button id="undo-button" class="text-button" type="button" hidden>Anuleaza exemplul</button><button id="review-button" class="primary-button" type="submit">Revizuieste descrierea <span aria-hidden="true">→</span></button></div>
+                </form>
+                <noscript><p class="noscript-note">Activeaza JavaScript pentru exemple si revizuire. Poti scrie in continuare in campul de mai sus.</p></noscript>
+            </section>
+
+            <aside class="guide" aria-labelledby="guide-heading">
+                <h2 id="guide-heading">Detaliile fac<br>diferenta.</h2><p>Incepe cu ce stii deja. Un numar aproximativ sau o perioada sunt un punct bun de pornire.</p>
+                
+                <ul class="detail-list">
+                    <li><span class="detail-icon" aria-hidden="true">✧</span><div><strong>Ce sarbatoresti?</strong><span>O nunta sau o aniversare</span></div></li>
+                    <li><span class="detail-icon" aria-hidden="true">◷</span><div><strong>Cand si unde?</strong><span>O data, o perioada sau un oras</span></div></li>
+                    <li><span class="detail-icon" aria-hidden="true">♧</span><div><strong>Cine iti este alaturi?</strong><span>Numarul aproximativ de invitati</span></div></li>
+                    <li><span class="detail-icon" aria-hidden="true">€</span><div><strong>Ce buget ai in minte?</strong><span>Si cat de flexibil poate fi</span></div></li>
+                </ul>
+                <div class="guide-foot"><span aria-hidden="true">✳</span><p>Ce ar face ziua aceasta <em>a ta?</em><br>Muzica, atmosfera sau un detaliu drag.</p></div>
+            </aside>
+        </div>
+
+        <section class="process restored-process" aria-labelledby="process-heading">
+            <div class="process-title"><h2 id="process-heading">Din cateva cuvinte, o directie mai clara.</h2><p>Un spatiu pentru ideile tale si detaliile care le aduc impreuna.</p></div>
+            <div class="process-grid">
+                <article><span>01 / DESCRIE</span><h3>Incepe cu ce ai in minte</h3><p>Spune ce sarbatoresti, cu cine si ce atmosfera iti doresti. Poti completa detaliile pe parcurs.</p></article>
+                <article><span>02 / REVIZUIESTE</span><h3>Pastreaza lucrurile importante</h3><p>Reciteste descrierea si confirma detaliile inainte sa salvezi evenimentul.</p></article>
+                <article><span>03 / EXPLOREAZA</span><h3>Priveste organizarea in ansamblu</h3><p>Descopera exemplul de plan, lista de sarcini si bugetul. Sau pregateste un text de invitatie.</p></article>
+            </div>
+            <div class="explore-links"><a class="inline-link" href="plan.html">Exploreaza planul de exemplu ↗</a><a class="inline-link" href="texte.html">Pregateste o invitatie ↗</a></div>
+        </section>
+    </main>
+    <footer class="site-footer shell"><span>eventful.</span><p>Pentru momentele pe care vrei sa le tii minte.</p></footer>
+
+    <dialog id="review-dialog" aria-labelledby="review-heading" aria-describedby="review-intro">
+        <div class="dialog-header"><span class="eyebrow">PRIMUL PAS E FACUT</span><button type="button" id="close-dialog" class="close-button" aria-label="Inchide revizuirea">×</button></div>
+        <h2 id="review-heading">Revizuieste descrierea</h2>
+        <p id="review-intro">Verifica detaliile inainte de a salva evenimentul.</p>
+        <p class="review-text" id="review-text"></p>
+        <p id="save-status" class="dialog-note" role="status"></p>
+        <div class="dialog-actions">
+            <button type="button" id="edit-description" class="text-button">Continua editarea</button>
+            <button type="button" id="save-event" class="primary-button">Salveaza evenimentul</button>
+        </div>
+    </dialog>
+</body>
+</html>

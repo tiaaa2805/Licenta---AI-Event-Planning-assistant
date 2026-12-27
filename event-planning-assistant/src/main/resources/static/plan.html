@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de exemplu — Eventful</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <script src="plan.js" defer></script>
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="finishing.css">
+    <script src="finishing.js" defer></script>
+    <link rel="stylesheet" href="dreamy.css">
+</head>
+<body>
+    <div class="dream-stars" aria-hidden="true">
+        <span class="dream-star" style="--x:4%;--y:18%;--size:26px;--delay:-2s;--duration:9s"></span>
+        <span class="dream-star" style="--x:96%;--y:12%;--size:22px;--delay:-7s;--duration:10s"></span>
+        <span class="dream-star" style="--x:7%;--y:62%;--size:20px;--delay:-4s;--duration:11s"></span>
+        <span class="dream-star" style="--x:93%;--y:71%;--size:28px;--delay:-1s;--duration:9s"></span>
+        <span class="dream-star" style="--x:12%;--y:88%;--size:17px;--delay:-6s;--duration:10s"></span>
+        <span class="dream-star" style="--x:88%;--y:40%;--size:20px;--delay:-3s;--duration:11s"></span>
+        <span class="dream-star" style="--x:22%;--y:4%;--size:15px;--delay:-8s;--duration:9s"></span>
+        <span class="dream-star" style="--x:76%;--y:93%;--size:16px;--delay:-5s;--duration:10s"></span>
+    </div>
+
+    <a class="skip-link" href="#page-content">Mergi la continut</a>
+    <header class="site-header shell">
+        <a class="brand" href="./index.html" aria-label="Asistent pentru organizarea evenimentelor — pagina principala">
+            <span class="brand-icon" aria-hidden="true">✳</span>
+            <span>eventful<span class="brand-dot">.</span></span>
+        </a>
+        <nav class="page-nav" aria-label="Navigare principala">
+            <a href="index.html">Eveniment nou</a>
+            <a href="plan.html" aria-current="page">Plan de exemplu</a>
+            <a href="texte.html">Texte pentru eveniment</a>
+            <a href="ghid.html">Ghid</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Activeaza modul intunecat" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Mod intunecat</span></button>
+        </nav>
+    </header>
+    <main class="shell inner-page" id="page-content">
+    <div class="page-heading"><div><h1>Totul prinde <em>contur.</em></h1><p>Sarcini, detalii si buget, in acelasi loc.<br>Exploreaza exemplul si vezi cum se leaga fiecare pas de urmatorul.</p></div><a class="primary-button" href="index.html">Descrie evenimentul tau <span aria-hidden="true">↗</span></a></div>
+    <p class="demo-banner">Exemplu de plan · Modificarile nu se salveaza.</p>
+    <section class="event-overview" aria-labelledby="event-title"><div><span class="tag">NUNTA · EXEMPLU</span><h2 id="event-title">O zi de vara, impreuna.</h2><p>Brasov · 19 iunie 2027 · 120 de invitati</p></div><div class="event-motif" aria-hidden="true">✳</div></section>
+    <section class="stat-grid" aria-label="Situatia evenimentului">
+        <div class="stat"><span>Sarcini finalizate</span><strong id="task-stat">0 / 6</strong><progress id="task-progress" value="0" max="6" aria-label="Progresul sarcinilor"></progress></div>
+        <div class="stat"><span>Buget total</span><strong>20.000 EUR</strong></div>
+        <div class="stat"><span>Plati inregistrate</span><strong id="paid-stat">0 EUR</strong></div>
+        <div class="stat"><span>Disponibil dupa plati</span><strong id="remaining-stat">20.000 EUR</strong><small>Include si obligatii inca neachitate</small></div>
+    </section>
+    <div class="plan-layout">
+        <section class="panel" aria-labelledby="tasks-heading"><div class="panel-heading"><div><h2 id="tasks-heading">Lista de organizare</h2></div><span id="filter-count" class="tag">6 sarcini</span></div>
+            <div class="filter-group" role="group" aria-label="Filtreaza sarcinile"><button type="button" data-filter="all" aria-pressed="true">Toate</button><button type="button" data-filter="open" aria-pressed="false">De facut</button><button type="button" data-filter="done" aria-pressed="false">Finalizate</button></div>
+            <div id="task-list"></div><p id="empty-tasks" class="empty-state" hidden>Nicio sarcina in aceasta categorie.</p>
+            <p class="small-note">Bifarea unei sarcini nu inregistreaza o plata.</p>
+        </section>
+        <aside class="panel next-panel" aria-labelledby="next-heading"><h2 id="next-heading">Fa loc lucrurilor importante.</h2><p class="next-intro">Organizarea devine mai simpla cand stii pe ce sa te concentrezi.</p><p id="next-task">Consulta prima sarcina nefinalizata.</p><a class="inline-link" href="ghid.html#buget">Cum citim bugetul <span aria-hidden="true">↗</span></a></aside>
+    </div>
+    <section class="panel budget-panel" aria-labelledby="budget-heading"><div class="panel-heading"><div><h2 id="budget-heading">Bugetul evenimentului</h2></div><button id="export-summary" type="button" class="secondary-button">Descarca rezumatul .txt ↓</button></div>
+        <p class="small-note">Adauga totalul achitat pentru fiecare categorie. Restul de plata si suma disponibila se actualizeaza automat.</p>
+        <div class="table-scroll" role="region" aria-label="Cheltuielile evenimentului" tabindex="0"><table><caption class="visually-hidden">Costuri confirmate si plati editabile in EUR</caption><thead><tr><th scope="col">Categorie</th><th scope="col">Cost confirmat</th><th scope="col">Platit pana acum</th><th scope="col">Rest de plata</th></tr></thead><tbody id="budget-rows"></tbody><tfoot><tr><th scope="row">Total</th><td id="confirmed-total"></td><td id="paid-total"></td><td id="due-total"></td></tr></tfoot></table></div>
+        <p id="budget-message" class="budget-message" aria-live="polite"></p><p id="budget-error" class="form-error" role="alert"></p><p id="export-status" class="small-note" role="status"></p>
+    </section>
+    <noscript><p class="demo-banner">Activeaza JavaScript pentru lista de sarcini, calculele si exportul acestei pagini.</p></noscript>
+</main>
+    <footer class="site-footer shell"><span>eventful.</span><p>Pentru momentele pe care vrei sa le tii minte.</p></footer>
+</body>
+</html>

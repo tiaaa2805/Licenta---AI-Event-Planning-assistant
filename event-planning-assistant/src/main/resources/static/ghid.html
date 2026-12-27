@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghid de organizare — Eventful</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="finishing.css">
+    <script src="finishing.js" defer></script>
+    <link rel="stylesheet" href="dreamy.css">
+</head>
+<body>
+    <div class="dream-stars" aria-hidden="true">
+        <span class="dream-star" style="--x:4%;--y:18%;--size:26px;--delay:-2s;--duration:9s"></span>
+        <span class="dream-star" style="--x:96%;--y:12%;--size:22px;--delay:-7s;--duration:10s"></span>
+        <span class="dream-star" style="--x:7%;--y:62%;--size:20px;--delay:-4s;--duration:11s"></span>
+        <span class="dream-star" style="--x:93%;--y:71%;--size:28px;--delay:-1s;--duration:9s"></span>
+        <span class="dream-star" style="--x:12%;--y:88%;--size:17px;--delay:-6s;--duration:10s"></span>
+        <span class="dream-star" style="--x:88%;--y:40%;--size:20px;--delay:-3s;--duration:11s"></span>
+        <span class="dream-star" style="--x:22%;--y:4%;--size:15px;--delay:-8s;--duration:9s"></span>
+        <span class="dream-star" style="--x:76%;--y:93%;--size:16px;--delay:-5s;--duration:10s"></span>
+    </div>
+
+    <a class="skip-link" href="#page-content">Mergi la continut</a>
+    <header class="site-header shell">
+        <a class="brand" href="./index.html" aria-label="Asistent pentru organizarea evenimentelor — pagina principala">
+            <span class="brand-icon" aria-hidden="true">✳</span>
+            <span>eventful<span class="brand-dot">.</span></span>
+        </a>
+        <nav class="page-nav" aria-label="Navigare principala">
+            <a href="index.html">Eveniment nou</a>
+            <a href="plan.html">Plan de exemplu</a>
+            <a href="texte.html">Texte pentru eveniment</a>
+            <a href="ghid.html" aria-current="page">Ghid</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Activeaza modul intunecat" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Mod intunecat</span></button>
+        </nav>
+    </header>
+    <main class="shell inner-page" id="page-content">
+    <div class="page-heading"><div><h1>Un inceput <em>mai simplu.</em></h1><p>Cateva repere pentru un inceput mai usor.<br>De la prima descriere pana la sarcini, plati si schimbari de plan.</p></div></div>
+    <div class="guide-layout"><nav class="guide-menu" aria-label="Cuprins ghid"><a href="#descriere">01 · Descrierea</a><a href="#sarcini">02 · Sarcinile</a><a href="#buget">03 · Bugetul</a><a href="#modificari">04 · Schimbarile</a></nav><div class="guide-sections">
+    <section class="panel guide-section" id="descriere"><span class="tag">01 · DESCRIEREA</span><h2>Incepe cu ce stii deja.</h2><p>Descrie in cateva propozitii evenimentul, perioada, locatia, invitatii si bugetul. Spune si ce conteaza pentru tine: muzica, atmosfera sau o preferinta deosebita.</p><blockquote>„Pregatesc o aniversare pentru 40 de persoane in Timisoara, in septembrie anul viitor. Bugetul este de 3.000 EUR. Preferam o terasa si o atmosfera relaxata.”</blockquote><p>Poti folosi o perioada aproximativa. O zi exacta va trebui confirmata inainte de definitivarea calendarului.</p><a class="inline-link" href="index.html">Scrie descrierea ta ↗</a></section>
+    <section class="panel guide-section" id="sarcini"><span class="tag">02 · SARCINILE</span><h2>Un pas mic, apoi urmatorul.</h2><p>O sarcina descrie o actiune, un termen, resursele necesare si persoana responsabila. Deschide detaliile pentru explicatii si bifeaza activitatea doar dupa ce ai realizat-o.</p><p>Unele activitati depind de altele. De exemplu, invitatiile finale au nevoie de data si locatia confirmate. Alte activitati pot fi organizate in paralel.</p><a class="inline-link" href="plan.html">Exploreaza lista de sarcini ↗</a></section>
+    <section class="panel guide-section" id="buget"><span class="tag">03 · BUGETUL</span><h2>Platit si disponibil sunt lucruri diferite.</h2><dl class="money-definitions"><dt>Cost estimat</dt><dd>O valoare orientativa, care trebuie verificata.</dd><dt>Cost confirmat</dt><dd>Suma stabilita printr-o oferta acceptata sau un contract.</dd><dt>Platit pana acum</dt><dd>Totalul efectiv achitat pentru categoria respectiva, inclusiv avansurile.</dd><dt>Rest de plata</dt><dd>Costul confirmat minus suma achitata.</dd></dl><p>De exemplu, la un contract de 6.000 EUR si un avans de 1.000 EUR, mai ai 5.000 EUR de achitat. Acesti bani trebuie luati in calcul chiar daca sunt inca in bugetul disponibil dupa plati.</p><p>In tabel introduci totalul achitat pana acum, nu fiecare plata noua separat. Aplicatia recalculeaza sumele; bifarea sarcinii nu schimba cheltuielile.</p></section>
+    <section class="panel guide-section" id="modificari"><span class="tag">04 · SCHIMBARILE</span><h2>Lasa loc pentru ajustari.</h2><p>Pentru replanificare vei putea scrie: „Bugetul scade cu 10%, avem 120 de invitati si vrem sa pastram formatia.” Aplicatia va prezenta schimbarile intelese pentru confirmare si va propune ajustari ale planului.</p><p>Sarcinile finalizate, platile si contractele existente vor trebui pastrate si luate in calcul. </p></section>
+    </div></div>
+</main>
+    <footer class="site-footer shell"><span>eventful.</span><p>Pentru momentele pe care vrei sa le tii minte.</p></footer>
+</body>
+</html>

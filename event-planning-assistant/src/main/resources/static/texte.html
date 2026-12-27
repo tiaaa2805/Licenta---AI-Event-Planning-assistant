@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Texte pentru eveniment — Eventful</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <link rel="stylesheet" href="texte.css">
+    <script src="texte.js" defer></script>
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="finishing.css">
+    <script src="finishing.js" defer></script>
+    <link rel="stylesheet" href="dreamy.css">
+</head>
+<body>
+    <div class="dream-stars" aria-hidden="true">
+        <span class="dream-star" style="--x:4%;--y:18%;--size:26px;--delay:-2s;--duration:9s"></span>
+        <span class="dream-star" style="--x:96%;--y:12%;--size:22px;--delay:-7s;--duration:10s"></span>
+        <span class="dream-star" style="--x:7%;--y:62%;--size:20px;--delay:-4s;--duration:11s"></span>
+        <span class="dream-star" style="--x:93%;--y:71%;--size:28px;--delay:-1s;--duration:9s"></span>
+        <span class="dream-star" style="--x:12%;--y:88%;--size:17px;--delay:-6s;--duration:10s"></span>
+        <span class="dream-star" style="--x:88%;--y:40%;--size:20px;--delay:-3s;--duration:11s"></span>
+        <span class="dream-star" style="--x:22%;--y:4%;--size:15px;--delay:-8s;--duration:9s"></span>
+        <span class="dream-star" style="--x:76%;--y:93%;--size:16px;--delay:-5s;--duration:10s"></span>
+    </div>
+
+    <a class="skip-link" href="#text-form">Mergi la formular</a>
+    <header class="site-header shell">
+        <a class="brand" href="./index.html" aria-label="Asistent pentru organizarea evenimentelor — pagina principala">
+            <span class="brand-icon" aria-hidden="true">✳</span>
+            <span>eventful<span class="brand-dot">.</span></span>
+        </a>
+        <nav class="page-nav" aria-label="Navigare principala">
+            <a href="index.html">Eveniment nou</a>
+            <a href="plan.html">Plan de exemplu</a>
+            <a href="texte.html" aria-current="page">Texte pentru eveniment</a>
+            <a href="ghid.html">Ghid</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Activeaza modul intunecat" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Mod intunecat</span></button>
+        </nav>
+    </header>
+    <main class="shell inner-page">
+        <div class="page-heading"><div><h1>O invitatie cu <em>personalitate.</em></h1><p>Alege cuvintele potrivite pentru oamenii pe care ii vrei alaturi.<br>Compune o invitatie, un anunt sau o reamintire si adapteaza-l in stilul tau.</p></div></div>
+        <p class="demo-banner">Personalizeaza un model de text. Textul nu este salvat automat.</p>
+        <div class="text-layout">
+            <section class="panel" aria-labelledby="form-heading">
+                <div class="panel-heading"><div><h2 id="form-heading">Cum suna evenimentul tau?</h2><p class="small-note">Adauga detaliile si alege tonul. Textul va fi un punct de pornire pe care il poti personaliza.</p></div></div>
+                <form id="text-form">
+                    <div class="text-fields">
+                        <div><label for="text-event">Eveniment</label><select id="text-event" name="event"><option value="wedding">Nunta</option><option value="birthday">Aniversare</option></select></div>
+                        <div><label for="text-kind">Tipul mesajului</label><select id="text-kind" name="kind"><option value="invitation">Invitatie</option><option value="announcement">Anunt de eveniment</option><option value="reminder">Reamintire</option></select></div>
+                        <div class="full-width"><label for="text-names">Numele persoanei sau ale cuplului <span>(optional)</span></label><input id="text-names" name="names" maxlength="120" placeholder="De exemplu: Ana si Andrei" autocomplete="off"></div>
+                        <div><label for="text-date">Data sau perioada <span>(optional)</span></label><input id="text-date" name="date" maxlength="120" placeholder="De exemplu: 19 iunie 2027"></div>
+                        <div><label for="text-place">Locul <span>(optional)</span></label><input id="text-place" name="place" maxlength="160" placeholder="De exemplu: Gradina de vara, Brasov"></div>
+                        <div class="full-width"><label for="text-tone">Stilul textului</label><select id="text-tone" name="tone"><option value="warm">Cald si personal</option><option value="elegant">Elegant</option><option value="relaxed">Relaxat</option></select></div>
+                        <div class="full-width"><label for="text-extra">O nota personala <span>(optional)</span></label><textarea id="text-extra" name="extra" rows="3" maxlength="500" placeholder="De exemplu: Ne-ar bucura sa porti o tinuta in nuante de albastru."></textarea></div>
+                    </div>
+                    <p class="small-note">Completeaza ulterior detaliile marcate intre [paranteze].</p>
+                    <div class="form-actions"><button class="primary-button" type="submit">Compune textul <span aria-hidden="true">→</span></button></div>
+                </form>
+            </section>
+            <section class="panel text-result" aria-labelledby="result-heading">
+                <div class="panel-heading"><div><h2 id="result-heading">Cateva cuvinte, multa bucurie.</h2></div><span class="tag" id="result-tag">PREVIZUALIZARE</span></div>
+                <label class="field-label" for="generated-text">Text editabil</label>
+                <textarea id="generated-text" rows="14" placeholder="Textul va aparea aici dupa ce apesi «Compune textul». Il vei putea edita direct." aria-describedby="result-help"></textarea>
+                <p id="result-help" class="small-note">Editeaza textul si verifica detaliile inainte de trimitere.</p>
+                <div class="result-actions"><button class="secondary-button" type="button" id="copy-text" disabled>Copiaza textul</button><button class="secondary-button" type="button" id="download-text" disabled>Descarca .txt ↓</button></div>
+                <p id="text-status" class="small-note" role="status" aria-live="polite"></p>
+            </section>
+        </div>
+        <noscript><p class="demo-banner">Activeaza JavaScript pentru a compune si edita textul.</p></noscript>
+    </main>
+    <footer class="site-footer shell"><span>eventful.</span><p>Pentru momentele pe care vrei sa le tii minte.</p></footer>
+</body>
+</html>

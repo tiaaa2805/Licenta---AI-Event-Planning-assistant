@@ -1,0 +1,52 @@
+/* Două straturi decorative în fundal. Nu interceptează clickurile. */
+body{isolation:isolate;--star:#477fc4;--star-halo:#6b9bdf55;--dream-glow:#9dbdf535;--sparkle:#568ad0;--sparkle-glow:#6b9bdf55}
+html[data-theme="dark"] body{--star:#fff;--star-halo:#c2d9ff66;--dream-glow:#598be51a;--sparkle:#f0f7ff;--sparkle-glow:#aad0ff66}
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-repeat:no-repeat}
+body::before{
+    background-image:
+        radial-gradient(circle at 3% 12%,var(--star) 0 1.25px,var(--star-halo) 1.5px,transparent 4px),
+        radial-gradient(circle at 8% 29%,var(--star) 0 1.8px,var(--star-halo) 2px,transparent 5px),
+        radial-gradient(circle at 5% 53%,var(--star) 0 1.25px,transparent 2px),
+        radial-gradient(circle at 11% 70%,var(--star) 0 1.25px,var(--star-halo) 1.5px,transparent 4px),
+        radial-gradient(circle at 2% 88%,var(--star) 0 1.8px,var(--star-halo) 2px,transparent 5px),
+        radial-gradient(circle at 14% 6%,var(--star) 0 1.25px,transparent 2px),
+        radial-gradient(circle at 17% 45%,var(--star) 0 1.25px,transparent 2px),
+        radial-gradient(circle at 24% 18%,var(--star) 0 1.25px,transparent 2px),
+        radial-gradient(circle at 31% 8%,var(--star) 0 1.25px,transparent 2px),
+        radial-gradient(circle at 70% 9%,var(--star) 0 1.25px,transparent 2px),
+        radial-gradient(circle at 79% 19%,var(--star) 0 1.25px,transparent 2px),
+        radial-gradient(circle at 87% 7%,var(--star) 0 1.8px,var(--star-halo) 2px,transparent 5px),
+        radial-gradient(circle at 94% 24%,var(--star) 0 1.25px,transparent 2px),
+        radial-gradient(circle at 98% 43%,var(--star) 0 1.25px,var(--star-halo) 1.5px,transparent 4px),
+        radial-gradient(circle at 89% 61%,var(--star) 0 1.8px,var(--star-halo) 2px,transparent 5px),
+        radial-gradient(circle at 96% 78%,var(--star) 0 1.25px,transparent 2px),
+        radial-gradient(circle at 85% 92%,var(--star) 0 1.25px,var(--star-halo) 1.5px,transparent 4px);
+    animation:star-breath 9s ease-in-out infinite alternate;
+}
+body::after{
+    background-image:
+        radial-gradient(circle at 6% 6%,var(--star) 0 .8px,transparent 1.8px),
+        radial-gradient(circle at 13% 38%,var(--star) 0 1.25px,transparent 2px),
+        radial-gradient(circle at 3% 66%,var(--star) 0 .8px,transparent 1.8px),
+        radial-gradient(circle at 7% 94%,var(--star) 0 1.25px,transparent 2px),
+        radial-gradient(circle at 91% 36%,var(--star) 0 .8px,transparent 1.8px),
+        radial-gradient(circle at 97% 9%,var(--star) 0 1.25px,transparent 2px),
+        radial-gradient(circle at 93% 89%,var(--star) 0 1.25px,transparent 2px),
+        radial-gradient(ellipse at 0% 20%,var(--dream-glow),transparent 37%),
+        radial-gradient(ellipse at 100% 70%,var(--dream-glow),transparent 35%);
+    animation:star-breath 12s ease-in-out -5s infinite alternate-reverse;
+}
+@keyframes star-breath{from{opacity:.60}to{opacity:.95}}
+@media(max-width:650px){body::before{opacity:.70;animation:none}body::after{opacity:.65;animation:none}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none;opacity:.65}}
+@media print{body::before,body::after{display:none}}
+
+/* Éclats à quatre rayons dessinés en SVG vectoriel, avec un halo doux. */
+.dream-stars{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.dream-star{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff 0 1px,var(--sparkle-glow) 2px,transparent 58%);animation:sparkle-light var(--duration,10s) ease-in-out var(--delay,0s) infinite alternate}
+.dream-star::before,.dream-star::after{content:"";position:absolute;inset:0;background:var(--sparkle);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 1C35 26 38 29 63 32C38 35 35 38 32 63C29 38 26 35 1 32C26 29 29 26 32 1Z'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 3px var(--sparkle-glow))}
+.dream-star::after{transform:rotate(45deg) scale(.5);opacity:.35}
+@keyframes sparkle-light{from{opacity:.45}to{opacity:.88}}
+@media(max-width:650px){.dream-star{width:calc(var(--size)*.72);height:calc(var(--size)*.72)}.dream-star:nth-child(n+5){display:none}}
+@media(prefers-reduced-motion:reduce){.dream-star{animation:none;opacity:.72}}
+@media print{.dream-stars{display:none}}

@@ -1,0 +1,20 @@
+.text-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.text-fields{display:grid;grid-template-columns:1fr 1fr;gap:18px 15px}
+.text-fields label{display:block;font-size:15px;font-weight:600;margin-bottom:7px}
+.text-fields label span{font-size:13px;font-weight:400;color:var(--muted)}
+.text-fields input,.text-fields select{display:block;width:100%;min-width:0;background:#fafcff;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:12px;font:inherit;font-size:15px}
+.text-fields textarea{min-height:110px;border:1px solid var(--line);background:#fafcff;font-size:15px;padding:12px;line-height:1.7;border-radius:7px}
+.text-fields input:focus,.text-fields select:focus,.text-fields textarea:focus,#generated-text:focus{outline:2px solid #648ec3;outline-offset:2px}
+.text-fields .full-width{grid-column:1/-1}
+.text-result{position:sticky;top:24px}
+.text-result .panel-heading{align-items:flex-start;flex-wrap:wrap}
+.text-result h2{font-family:Georgia,serif;font-size:26px;font-weight:400;line-height:1.25;max-width:320px}
+#generated-text{border:1px solid var(--line);background:#f7faff;font-family:Georgia,serif;font-size:18px;line-height:1.8;min-height:320px;padding:22px;resize:vertical}
+#generated-text::placeholder{font-family:"Segoe UI",sans-serif;font-size:16px;font-style:normal;color:var(--muted)}
+.result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.secondary-button:disabled{opacity:.55;cursor:not-allowed}
+.secondary-button:disabled:hover{background:white}
+.text-tip{display:flex;align-items:center;gap:15px;margin-top:25px;padding-top:20px;border-top:1px solid var(--line)}
+.text-tip>span{font-size:35px;color:#7197c7}.text-tip p{font-size:14px;line-height:1.8;color:var(--muted);margin:0}
+@media(max-width:850px){.text-layout{grid-template-columns:1fr}.text-result{position:static}}
+@media(max-width:480px){.text-fields{grid-template-columns:1fr}.text-fields .full-width{grid-column:auto}.result-actions button{flex:1}#generated-text{padding:16px;font-size:18px}}

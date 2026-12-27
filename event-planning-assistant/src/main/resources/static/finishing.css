@@ -1,0 +1,24 @@
+.intro-copy{max-width:680px;margin-inline:auto}
+.page-heading p{max-width:720px;line-height:1.75}
+.explore-links{display:flex;justify-content:center;flex-wrap:wrap;gap:14px 32px;padding-top:24px}
+.restored-process{padding-bottom:44px}
+.next-intro{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.edge-assistant{position:fixed;right:18px;top:48%;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.edge-trigger,.edge-top{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:24px;padding:10px 13px;font:inherit;font-size:13px;box-shadow:0 4px 18px #1836510a}
+.edge-trigger:hover,.edge-top:hover,.edge-trigger[aria-expanded="true"]{background:var(--soft-blue);border-color:var(--accent)}
+.edge-trigger-icon{font-size:22px;line-height:1;color:var(--primary)}
+.edge-top{width:44px;padding:0;font-size:19px}
+.edge-panel{position:absolute;right:0;bottom:calc(100% + 14px);width:280px;max-width:calc(100vw - 32px);border:1px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);box-shadow:0 12px 40px #18365118;padding:22px}
+.edge-panel-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.edge-panel-header>span{font-size:10px;letter-spacing:1.5px;color:var(--muted)}
+.edge-close{background:none;border:0;color:var(--muted);font:inherit;font-size:25px;line-height:1;padding:2px 6px}
+.edge-panel h2{font-family:Georgia,serif;font-weight:400;font-size:24px;line-height:1.2;margin:0 0 12px}
+.edge-panel p{font-size:14px;line-height:1.8;color:var(--muted);margin:0}
+.edge-controls{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:15px;margin-top:18px}
+.edge-count{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.edge-next{background:var(--soft-blue);color:var(--primary);border:1px solid var(--line);border-radius:20px;padding:7px 12px;font:inherit;font-size:12px}
+body:has(dialog[open]) .edge-assistant{display:none}
+html[data-theme="dark"] .edge-panel{box-shadow:0 12px 40px #0005}
+@media(min-width:1600px){.edge-assistant{right:max(28px,calc((100vw - 1500px)/2));top:43%}.edge-trigger{flex-direction:column;width:68px;border-radius:34px;padding:17px 6px;gap:9px}.edge-trigger-label{font-size:12px}.edge-panel{right:82px;bottom:auto;top:0;width:235px}}
+@media(max-width:1250px){.edge-assistant{top:auto;bottom:20px;right:14px}.edge-trigger-label{display:none}.edge-trigger{width:44px;padding:0}.edge-panel{bottom:calc(100% + 12px)}}
+@media(max-width:650px){.edge-assistant{bottom:14px}.edge-panel{width:270px;max-height:65vh;overflow:auto}.site-footer{padding-bottom:75px}.restored-process{padding-top:35px}.process-grid p{line-height:1.75}}
