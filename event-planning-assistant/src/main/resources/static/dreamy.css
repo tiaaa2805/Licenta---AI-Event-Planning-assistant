@@ -41,7 +41,6 @@ body::after{
 @media(prefers-reduced-motion:reduce){body::before,body::after{animation:none;opacity:.65}}
 @media print{body::before,body::after{display:none}}
 
-/* Éclats à quatre rayons dessinés en SVG vectoriel, avec un halo doux. */
 .dream-stars{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
 .dream-star{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff 0 1px,var(--sparkle-glow) 2px,transparent 58%);animation:sparkle-light var(--duration,10s) ease-in-out var(--delay,0s) infinite alternate}
 .dream-star::before,.dream-star::after{content:"";position:absolute;inset:0;background:var(--sparkle);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 1C35 26 38 29 63 32C38 35 35 38 32 63C29 38 26 35 1 32C26 29 29 26 32 1Z'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 3px var(--sparkle-glow))}
